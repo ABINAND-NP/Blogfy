@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import API from "../../api/axios";
 import { useAuth } from "../../context/AuthContext";
+import getImageUrl from "../../utils/getImageUrl";
 
 const Home = () => {
   const { user, logout } = useAuth();
@@ -48,14 +49,7 @@ const Home = () => {
     );
   }, [blogs, search]);
 
-  // Image URL
-  const getImageUrl = (image) => {
-    if (!image) return null;
-
-    if (image.startsWith("http")) return image;
-
-    return `http://localhost:5000${image}`;
-  };
+  
 
   return (
     <div className="min-h-screen bg-gray-50">
