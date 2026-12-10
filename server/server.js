@@ -1,6 +1,6 @@
 import express from "express"
 import cors from "cors"
-import dotenv from "dotenv/config"
+import "dotenv/config";
 import connectDB from "./config/db.js"
 import path from "path";
 import authRoutes from "./routes/authRoutes.js";
@@ -13,7 +13,12 @@ import blogRoutes from "./routes/blogRoutes.js";
 const app = express();
 
 //middleware
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true,
+  })
+);
 app.use(express.json())
 app.use("/uploads", express.static(path.resolve("uploads")));
 
