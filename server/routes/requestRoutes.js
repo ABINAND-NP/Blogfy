@@ -7,6 +7,7 @@ import {
   getMyRequests,
   approveRequest,
   rejectRequest,
+  deleteMyRequest,
 } from "../controllers/requestController.js";
 
 import { protect } from "../middleware/authMiddleware.js";
@@ -19,6 +20,9 @@ router.post("/", protect, submitBlogRequest);
 
 // Customer: Get own requests
 router.get("/my-requests", protect, getMyRequests);
+
+// Customer: Delete own request
+router.delete("/:id", protect, deleteMyRequest);
 
 // Admin: Get all blog requests
 router.get("/", protect, adminOnly, getAllRequests);

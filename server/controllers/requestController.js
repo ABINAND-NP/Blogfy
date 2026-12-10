@@ -241,3 +241,44 @@ export const rejectRequest = async (req, res) => {
     });
   }
 };
+
+// CUSTOMER: DELETE MY BLOG REQUEST
+export const deleteMyRequest = async (req, res) => {
+  try {
+    const request = await BlogRequest.findById(req.params.id);
+
+    if (!request) {
+      return res.status(404).json({
+        success: false,
+        message: "Blog request not found",
+      });
+    }
+
+    if (request.requestedBy.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: "You can only delete your own requests",
+      });
+    }
+
+    if (request.status === "pending") {
+      const blog = await Blog.findById(request.blog);
+      if (blog && blog.status === "pending") {
+        blog.status = "draft";
+        await blog.save();
+      }
+    }
+
+    await request.deleteOne();
+
+    return res.status(200).json({
+      success: true,
+      message: "Blog request deleted successfully",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};

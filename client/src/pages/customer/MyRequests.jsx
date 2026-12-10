@@ -7,6 +7,8 @@ const MyRequests = () => {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
 
   useEffect(() => {
     const fetchMyRequests = async () => {
@@ -25,6 +27,33 @@ const MyRequests = () => {
 
     fetchMyRequests();
   }, []);
+
+  const handleDelete = async (requestId) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this request?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setDeletingId(requestId);
+      setError("");
+      setSuccess("");
+
+      await API.delete(`/requests/${requestId}`);
+
+      setRequests((prevRequests) =>
+        prevRequests.filter((request) => request._id !== requestId)
+      );
+      setSuccess("Request deleted successfully.");
+    } catch (error) {
+      setError(
+        error.response?.data?.message || "Failed to delete request."
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   const getStatusStyle = (status) => {
     switch (status) {
@@ -59,10 +88,16 @@ const MyRequests = () => {
         </p>
       </div>
 
-      {/* Error */}
+      {/* Messages */}
       {error && (
         <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
           {error}
+        </div>
+      )}
+
+      {success && (
+        <div className="rounded-lg bg-green-50 p-4 text-sm text-green-700">
+          {success}
         </div>
       )}
 
@@ -103,6 +138,7 @@ const MyRequests = () => {
                   <th className="px-5 py-4 font-medium">Request Date</th>
                   <th className="px-5 py-4 font-medium">Status</th>
                   <th className="px-5 py-4 font-medium">Admin Feedback</th>
+                  <th className="px-5 py-4 font-medium">Actions</th>
                 </tr>
               </thead>
 
@@ -135,6 +171,17 @@ const MyRequests = () => {
                       {request.status === "pending"
                         ? "Waiting for admin review"
                         : request.adminComment || "No feedback provided"}
+                    </td>
+
+                    <td className="px-5 py-4">
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(request._id)}
+                        disabled={deletingId === request._id}
+                        className="font-medium text-red-600 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {deletingId === request._id ? "Deleting..." : "Delete"}
+                      </button>
                     </td>
                   </tr>
                 ))}
