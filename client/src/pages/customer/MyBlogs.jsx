@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import API from "../../api/axios";
-
+import getImageUrl from "../../utils/getImageUrl";
 const MyBlogs = () => {
   const location = useLocation();
   const [blogs, setBlogs] = useState([]);
@@ -180,11 +180,7 @@ const MyBlogs = () => {
                       <div className="flex items-center gap-3">
                         {blog.coverImage ? (
                           <img
-                            src={
-                              blog.coverImage.startsWith("http")
-                                ? blog.coverImage
-                                : `http://localhost:5000${blog.coverImage}`
-                            }
+                            src={getImageUrl(blog.coverImage)}
                             alt={blog.title}
                             className="h-12 w-16 rounded-md object-cover"
                           />
