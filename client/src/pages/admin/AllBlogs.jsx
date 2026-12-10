@@ -151,21 +151,7 @@ const AllBlogs = () => {
                     {/* Blog */}
                     <td className="px-5 py-4">
                       <div className="flex min-w-48 items-center gap-3">
-                        {blog.coverImage ? (
-                          <img
-                            src={
-                              blog.coverImage.startsWith("http")
-                                ? blog.coverImage
-                                : `http://localhost:5000${blog.coverImage}`
-                            }
-                            alt={blog.title}
-                            className="h-12 w-16 rounded-md object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-12 w-16 items-center justify-center rounded-md bg-gray-100 text-xs text-gray-400">
-                            No Image
-                          </div>
-                        )}
+                        
 
                         <span className="font-medium text-gray-800">
                           {blog.title}
