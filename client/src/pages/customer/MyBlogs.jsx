@@ -177,18 +177,7 @@ const MyBlogs = () => {
                 {blogs.map((blog) => (
                   <tr key={blog._id} className="hover:bg-gray-50">
                     <td className="px-5 py-4">
-                      <div className="flex items-center gap-3">
-                        {blog.coverImage ? (
-                          <img
-                            src={getImageUrl(blog.coverImage)}
-                            alt={blog.title}
-                            className="h-12 w-16 rounded-md object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-12 w-16 items-center justify-center rounded-md bg-gray-100 text-xs text-gray-400">
-                            No Image
-                          </div>
-                        )}
+                      <div className="flex items-center gap-3">                        
 
                         <span className="font-medium text-gray-800">
                           {blog.title}
