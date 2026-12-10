@@ -1,15 +1,8 @@
 
 import { Link } from "react-router-dom";
+import getImageUrl from "../utils/getImageUrl";
 
 const BlogCard = ({ blog, showStatus = false }) => {
-  const getImageUrl = (image) => {
-    if (!image) return "";
-
-    if (image.startsWith("http")) return image;
-
-    return `http://localhost:5000${image}`;
-  };
-
   const getStatusStyle = (status) => {
     const styles = {
       draft: "bg-gray-100 text-gray-700",

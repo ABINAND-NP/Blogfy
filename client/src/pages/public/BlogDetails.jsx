@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import API from "../../api/axios";
+import getImageUrl from "../../utils/getImageUrl";
 
 const BlogDetails = () => {
   const { id } = useParams();
@@ -33,14 +34,7 @@ const BlogDetails = () => {
     fetchBlog();
   }, [id]);
 
-  // Get image URL
-  const getImageUrl = (image) => {
-    if (!image) return "";
-
-    if (image.startsWith("http")) return image;
-
-    return `http://localhost:5000${image}`;
-  };
+  
 
   // Loading
   if (loading) {
